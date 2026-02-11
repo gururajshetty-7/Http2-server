@@ -1,0 +1,13 @@
+/build/
+/CMakeFiles/
+/CMakeCache.txt
+Makefile
+cmake_install.cmake
+*.o
+*.exe
+*.log
+server
+*.log
+.vscode/
+server.key
+server.crt
