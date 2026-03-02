@@ -1,3 +1,0 @@
-[submodule "3rdparty/maplibre-native"]
-	path = 3rdparty/maplibre-native
-	url = https://github.com/maplibre/maplibre-native.git
