@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>ENC Chart Viewer</title>
+    <meta charset='utf-8'>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel='stylesheet' href='https://unpkg.com/maplibre-gl@5.20.1/dist/maplibre-gl.css' />
+    <script src='https://unpkg.com/maplibre-gl@5.20.1/dist/maplibre-gl.js'></script>
+    <style>
+        body { margin: 0; padding: 0; }
+        html, body, #map { height: 100%; }
+    </style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+    const map = new maplibregl.Map({
+        container: 'map',
+        style: {
+            'version': 8,
+            'sources': {
+                'enc-tiles': {
+                    'type': 'raster',
+                    'tiles': ['https://localhost:3443/get_tile/{z}/{x}/{y}'],
+                    'tileSize': 512,
+                    'minzoom': 0,
+                    'maxzoom': 18
+                }
+            },
+            'layers': [
+                {
+                    'id': 'enc-layer',
+                    'type': 'raster',
+                    'source': 'enc-tiles'
+                }
+            ],
+            'id': 'enc'
+        },
+        center: [72.8, 19.5],
+        zoom: 10
+    });
+</script>
+</body>
+</html>
